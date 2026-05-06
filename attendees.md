@@ -17,4 +17,4 @@ Please add your name below in alphabetical order by first name.
 
 - Eve Williams
 
-*(Last updated by organising team)*
+*(Last updated 2025-06-01)*
