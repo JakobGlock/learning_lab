@@ -6,3 +6,5 @@ Teams will be assigned on the day. Suggested names so far:
 - Branch Managers
 - Merge Conflict Champions
 - The Rebased
+- The Detached HEADs
+- Fast Forward FC
