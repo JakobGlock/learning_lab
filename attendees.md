@@ -15,3 +15,5 @@ Please add your name below in alphabetical order by first name.
 ## Can't Make It
 
 - Eve Williams
+
+*(Last updated by organising team)*
