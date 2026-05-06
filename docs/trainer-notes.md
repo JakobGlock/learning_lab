@@ -30,11 +30,12 @@ grep -q "Carol Smith" attendees.md && git bisect good || git bisect bad
 ## GitHub setup (do this before the session)
 
 1. Create a new GitHub repo (public or private — private recommended for internal teams)
-2. Push this bare repo to it:
+2. Push this repo to it — make sure to push ALL branches, not just main:
    ```bash
    git remote add origin https://github.com/<org>/<repo>.git
    git push --all origin
    ```
+   > ⚠️ `git push origin main` only pushes main. `--all` is required to get all the exercise branches up too. Confirm they're there by checking the **branches** dropdown on GitHub after pushing.
 3. Add all participants as **Collaborators** (Settings → Collaborators → Add people)
 4. Set up branch protection on `main` (Settings → Branches → Add rule):
    - ✅ Require a pull request before merging
