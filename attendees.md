@@ -11,6 +11,7 @@ Please add your name below in alphabetical order by first name.
 
 - Dave Lee
 - Frank Turner
+- Grace Patel
 
 ## Can't Make It
 
