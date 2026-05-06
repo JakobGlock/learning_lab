@@ -7,7 +7,8 @@
 
 ## Afternoon
 
-- TBD
+- Team quiz (2:00)
+- Go-kart racing (3:30)
 
 ## Evening
 
