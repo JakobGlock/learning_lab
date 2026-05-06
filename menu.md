@@ -13,7 +13,7 @@
 
 ## Dietary Notes
 
-No known allergies confirmed yet.
+Nut allergy confirmed — please ensure all dishes are nut-free.
 
 ## Evening Drinks Reception
 
