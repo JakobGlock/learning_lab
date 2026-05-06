@@ -6,7 +6,6 @@ Please add your name below in alphabetical order by first name.
 
 - Alice Johnson
 - Bob Martinez
-- Carol Smith
 
 ## Maybe
 
