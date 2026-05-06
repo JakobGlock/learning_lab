@@ -14,3 +14,8 @@
 ## Dietary Notes
 
 No known allergies confirmed yet.
+
+## Evening Drinks Reception
+
+- Prosecco on arrival
+- Soft drinks available throughout
