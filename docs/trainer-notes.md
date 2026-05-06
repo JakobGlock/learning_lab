@@ -14,10 +14,10 @@ git branch -a   # confirm all branches are visible
 |--------|----------|-------|
 | `main` | baseline | 4 commits, plain text files |
 | `feature/activities` | Ex 2 – merge | adds afternoon activities to activities.md |
-| `feature/menu-a` | Ex 3 – conflict (first) | changes dietary notes to nut allergy |
-| `feature/menu-b` | Ex 3 – conflict (second) | changes dietary notes to vegan/veggie |
-| `feature/rebase-me` | Ex 4 – rebase | forked from 2nd commit, 2 team-name commits |
-| `bugfix/bisect-practice` | Ex 5 – bisect | Carol Smith removed in commit 3 of 6 |
+| `feature/menu-a` | Ex 4 – conflict (first) | changes dietary notes to nut allergy |
+| `feature/menu-b` | Ex 4 – conflict (second) | changes dietary notes to vegan/veggie |
+| `feature/rebase-me` | Ex 5 – rebase | forked from 2nd commit, 2 team-name commits |
+| `bugfix/bisect-practice` | Ex 6 – bisect | Carol Smith removed in commit 3 of 6 |
 
 ## Bisect spoiler
 
@@ -30,18 +30,42 @@ grep -q "Carol Smith" attendees.md && git bisect good || git bisect bad
 ## GitHub setup (do this before the session)
 
 1. Create a new GitHub repo (public or private — private recommended for internal teams)
-2. Push this repo to it — make sure to push ALL branches, not just main:
+
+2. Unzip `git-learning-lab.zip` and clone from the bare repo inside it:
    ```bash
-   git remote add origin https://github.com/<org>/<repo>.git
-   git push --all origin
+   unzip git-learning-lab.zip
+   git clone git-learning-lab.git lab
+   cd lab
    ```
-   > ⚠️ `git push origin main` only pushes main. `--all` is required to get all the exercise branches up too. Confirm they're there by checking the **branches** dropdown on GitHub after pushing.
-3. Add all participants as **Collaborators** (Settings → Collaborators → Add people)
-4. Set up branch protection on `main` (Settings → Branches → Add rule):
+
+3. At this point the exercise branches only exist as remote-tracking refs, not local branches.
+   Check each one out to make them real local branches:
+   ```bash
+   git checkout feature/activities
+   git checkout feature/menu-a
+   git checkout feature/menu-b
+   git checkout feature/rebase-me
+   git checkout bugfix/bisect-practice
+   git checkout main
+   ```
+
+4. Add your GitHub repo as a remote and push all branches:
+   ```bash
+   git remote add github git@github.com:<org>/<repo>.git
+   git push --all github
+   ```
+
+5. Confirm all branches are on GitHub — check the **branches** dropdown on the repo page.
+   You should see all 5 exercise branches alongside `main`.
+
+6. Add all participants as **Collaborators** (Settings → Collaborators → Add people)
+
+7. Set up branch protection on `main` (Settings → Branches → Add rule):
    - ✅ Require a pull request before merging
    - ✅ Require at least 1 approval
    - ✅ Dismiss stale reviews when new commits are pushed
-5. Share the repo URL with participants at the start of Exercise 3
+
+8. Share the repo URL with participants at the start of Exercise 3
 
 ## Timing suggestion (90-min session)
 
