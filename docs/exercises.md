@@ -148,7 +148,7 @@ git blame attendees.md                   # see who last changed each line
 git checkout bugfix/bisect-practice
 git bisect start
 git bisect bad                           # current state is broken
-git bisect good FIRST_COMMIT_HASH        # paste the hash shown below
+git bisect good 7d8440e  # first commit on this branch        # paste the hash shown below
 # Git will check out commits for you — run:
 #   grep -q "Carol Smith" attendees.md && git bisect good || git bisect bad
 # Repeat until Git finds the culprit commit.
