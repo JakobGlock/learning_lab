@@ -62,7 +62,100 @@ git log --oneline --graph --all
 
 ---
 
-## Exercise 3 – Conflict Resolution
+## Exercise 3 – Pull Requests on GitHub
+
+**Goal:** Push a branch to GitHub, open a Pull Request, get it reviewed by a colleague, and merge it.
+
+**The setup:** Your trainer will share a GitHub repository URL at the start of this exercise.
+Everyone works in the **same shared repo** — no forking needed.
+
+### Step 1 — Connect your local clone to GitHub
+
+If you cloned from a local file path earlier, you'll need to point your clone at the GitHub remote:
+
+```bash
+git remote set-url origin https://github.com/<org>/<repo>.git
+
+# Verify it's correct
+git remote -v
+```
+
+If you're cloning fresh from GitHub, just do:
+
+```bash
+git clone https://github.com/<org>/<repo>.git git-learning-lab
+cd git-learning-lab
+```
+
+### Step 2 — Create a personal branch
+
+Use your own name in the branch so it doesn't clash with anyone else's:
+
+```bash
+git checkout main
+git pull origin main                      # make sure you're up to date first
+
+git checkout -b feature/team-name-<yourname>
+# e.g.  git checkout -b feature/team-name-sarah
+```
+
+### Step 3 — Make a change
+
+Open `team-names.md` and add your own team name suggestion at the bottom.
+Keep it to one line — this avoids any conflicts with teammates doing the same thing.
+
+```bash
+# Stage and commit
+git add team-names.md
+git commit -m "feat: add <yourname>'s team name suggestion"
+```
+
+### Step 4 — Push your branch to GitHub
+
+```bash
+git push origin feature/team-name-<yourname>
+```
+
+### Step 5 — Open a Pull Request
+
+1. Go to the repo on GitHub
+2. You'll see a yellow banner: **"Your branch had recent pushes — Compare & pull request"** — click it
+3. Set the base branch to `main`
+4. Write a short title and description (e.g. *"Add The Merge Mavericks as a team name"*)
+5. Click **Create pull request**
+
+### Step 6 — Review a colleague's PR
+
+While you wait for someone to review yours, go and review someone else's:
+
+1. Click the **Pull requests** tab in GitHub
+2. Open a teammate's PR
+3. Click **Files changed** to see what they edited
+4. Leave a comment (try the line-by-line comment feature — hover over a line and click the **+**)
+5. Click **Review changes → Approve**
+
+### Step 7 — Merge your PR
+
+Once you have an approval:
+
+1. Click **Merge pull request → Confirm merge**
+2. Delete the branch on GitHub when prompted (good hygiene!)
+
+### Step 8 — Sync your local main
+
+```bash
+git checkout main
+git pull origin main
+
+# You should now see your commit in the log alongside your teammates'
+git log --oneline
+```
+
+💡 **Notice:** If someone else merged before you, GitHub may show an **"Update branch"** button on your PR before you can merge. Click it — GitHub rebases your branch onto the latest main automatically. This is the everyday reality of working in a shared repo, and it's completely fine.
+
+---
+
+## Exercise 4 – Conflict Resolution
 
 **Goal:** Experience and resolve a merge conflict.
 
@@ -96,7 +189,7 @@ git commit -m "fix: resolve menu conflict, keep both options"
 
 ---
 
-## Exercise 4 – Rebasing
+## Exercise 5 – Rebasing
 
 **Goal:** Replay commits from a feature branch onto the latest main.
 
@@ -126,7 +219,7 @@ git log --oneline --graph
 
 ---
 
-## Exercise 5 – Finding Commits
+## Exercise 6 – Finding Commits
 
 **Goal:** Use log, blame, and bisect to investigate history.
 
@@ -157,7 +250,7 @@ git bisect reset                         # clean up when done
 
 ---
 
-## Exercise 6 – Stashing
+## Exercise 7 – Stashing
 
 **Goal:** Shelve half-finished work, switch context, then restore it.
 
@@ -175,7 +268,7 @@ git stash pop                            # restore your changes
 
 ---
 
-## Exercise 7 – Amending & Resetting
+## Exercise 8 – Amending & Resetting
 
 **Goal:** Fix mistakes before and after committing.
 
