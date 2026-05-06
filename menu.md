@@ -13,7 +13,7 @@
 
 ## Dietary Notes
 
-No known allergies confirmed yet.
+Vegetarian and vegan options required — at least 3 attendees.
 
 ## Evening Drinks Reception
 
